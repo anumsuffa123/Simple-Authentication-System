@@ -1,0 +1,349 @@
+/* ============================================================
+   AUTH SYSTEM - STYLESHEET
+   Modern UI: centered card, rounded corners, soft shadows,
+   hover buttons, clean typography, loading spinner, smooth
+   transitions, responsive layout.
+   No CSS frameworks used.
+   ============================================================ */
+
+/* ---- CSS Variables (design tokens) --------------------------- */
+:root {
+  --primary: #6366f1;          /* Indigo - main accent */
+  --primary-dark: #4f46e5;     /* Hover state */
+  --primary-light: #eef2ff;    /* Light tint background */
+  --danger: #ef4444;           /* Red - error / logout */
+  --danger-dark: #dc2626;
+  --success: #10b981;          /* Green - success messages */
+  --text: #1e293b;             /* Main text color */
+  --text-muted: #64748b;       /* Secondary text */
+  --border: #e2e8f0;           /* Input borders */
+  --bg: #f1f5f9;               /* Page background */
+  --white: #ffffff;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --radius: 16px;              /* Rounded corners */
+  --transition: 0.25s ease;    /* Smooth transitions */
+}
+
+/* ---- Reset & base -------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* ---- Layout container ---------------------------------------- */
+.container {
+  width: 100%;
+  max-width: 460px;            /* Centered, responsive */
+}
+
+/* ---- Card ----------------------------------------------------- */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);   /* Soft shadow */
+  padding: 40px 36px;
+  animation: fadeIn 0.4s ease;
+}
+
+/* Card entrance animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---- Badge (small pill on top of card) ----------------------- */
+.badge {
+  display: inline-block;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+/* ---- Headings & text ----------------------------------------- */
+h1 {
+  font-size: 1.7rem;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+/* ---- Buttons -------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.25s ease, transform 0.15s ease,
+    box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);   /* Lift on hover */
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+}
+
+.btn-outline:hover {
+  background: var(--primary-light);
+  transform: translateY(-2px);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: var(--white);
+}
+
+.btn-danger:hover {
+  background: var(--danger-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.35);
+}
+
+/* Disabled state (used during loading) */
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ---- Button group (home page) --------------------------------- */
+.btn-group {
+  display: flex;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.btn-group .btn {
+  flex: 1;
+}
+
+/* ---- Feature list (home page) --------------------------------- */
+.feature-list {
+  list-style: none;
+  margin-top: 20px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+.feature-list li {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 6px 0;
+}
+
+/* ---- Forms ----------------------------------------------------- */
+.form-group {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--text);
+  background: #f8fafc;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+/* Focus state */
+input:focus {
+  border-color: var(--primary);
+  background: var(--white);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+/* Invalid state (after validation fails) */
+input.invalid {
+  border-color: var(--danger);
+  background: #fef2f2;
+}
+
+/* ---- Error messages below inputs ------------------------------ */
+.error-message {
+  display: block;
+  color: var(--danger);
+  font-size: 0.8rem;
+  margin-top: 6px;
+  min-height: 18px;            /* Reserve space to avoid layout jump */
+}
+
+/* ---- Messages (success / error banners) ----------------------- */
+.message {
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 18px;
+  animation: fadeIn 0.3s ease;
+}
+
+.message.success {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.message.error {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+/* ---- Loading spinner ------------------------------------------ */
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--primary-light);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Loading box (used on dashboard while fetching profile) */
+.loading-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 30px 0;
+  color: var(--text-muted);
+}
+
+/* ---- Dashboard profile ---------------------------------------- */
+.avatar {
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.profile-details {
+  background: var(--primary-light);
+  border-radius: 12px;
+  padding: 18px;
+  margin: 24px 0;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.detail-item + .detail-item {
+  border-top: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.detail-label {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.detail-value {
+  font-weight: 600;
+  word-break: break-word;
+  text-align: right;
+}
+
+/* ---- Switch link (bottom of auth forms) ----------------------- */
+.switch-link {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.switch-link a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.switch-link a:hover {
+  text-decoration: underline;
+}
+
+/* ---- Responsive (small screens) ------------------------------- */
+@media (max-width: 480px) {
+  .card {
+    padding: 28px 20px;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+
+  .btn-group {
+    flex-direction: column;
+  }
+}
+

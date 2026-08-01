@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auth System | Signup</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <!-- ===== Signup card ===== -->
+    <div class="card auth-card">
+      <div class="badge">Create Account</div>
+      <h1>Sign Up</h1>
+      <p class="subtitle">Join us — it only takes a minute.</p>
+
+      <!-- Success / error message area (hidden by default) -->
+      <div id="message" class="message" hidden></div>
+
+      <!-- Signup form -->
+      <form id="signupForm" novalidate>
+        <!-- Full Name -->
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="John Doe"
+            autocomplete="name"
+          />
+          <small class="error-message" id="nameError"></small>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="john@gmail.com"
+            autocomplete="email"
+          />
+          <small class="error-message" id="emailError"></small>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Min 8 chars, 1 uppercase, 1 lowercase, 1 number"
+            autocomplete="new-password"
+          />
+          <small class="error-message" id="passwordError"></small>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            name="confirmPassword"
+            placeholder="Re-enter your password"
+            autocomplete="new-password"
+          />
+          <small class="error-message" id="confirmPasswordError"></small>
+        </div>
+
+        <!-- Submit button (disabled & shows spinner while loading) -->
+        <button type="submit" id="signupBtn" class="btn btn-primary btn-block">
+          Create Account
+        </button>
+      </form>
+
+      <!-- Link back to login -->
+      <p class="switch-link">
+        Already have an account?
+        <a href="login.html">Login</a>
+      </p>
+    </div>
+  </main>
+
+  <!-- Shared JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
+

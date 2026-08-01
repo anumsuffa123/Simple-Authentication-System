@@ -1,0 +1,31 @@
+{
+  "name": "auth-system",
+  "version": "1.0.0",
+  "description": "A beginner-friendly full-stack authentication system built with Node.js, Express.js, JWT, and bcrypt.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "authentication",
+    "jwt",
+    "bcrypt",
+    "express",
+    "nodejs",
+    "signup",
+    "login"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
+

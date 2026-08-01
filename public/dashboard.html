@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auth System | Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <!-- ===== Dashboard card ===== -->
+    <div class="card dashboard-card">
+      <div class="badge">Authenticated</div>
+
+      <!-- Loading state shown while fetching the profile -->
+      <div id="profileLoading" class="loading-box" hidden>
+       
+      </div>
+
+      <!-- Profile content (hidden until fetched) -->
+      <div id="profileContent" hidden>
+        <div class="avatar">👤</div>
+        <h1>Welcome, <span id="userName">User</span>!</h1>
+        <p class="subtitle">You are logged in to your protected dashboard.</p>
+
+        <!-- Profile details -->
+        <div class="profile-details">
+          <div class="detail-item">
+            <span class="detail-label">Name</span>
+            <span class="detail-value" id="profileName">—</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Email</span>
+            <span class="detail-value" id="profileEmail">—</span>
+          </div>
+        </div>
+
+        <!-- Logout button -->
+        <button id="logoutBtn" class="btn btn-danger btn-block">Logout</button>
+      </div>
+
+      <!-- Message area for errors (e.g. session expired) -->
+      <div id="message" class="message" hidden></div>
+    </div>
+  </main>
+
+  <!-- Shared JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
+
